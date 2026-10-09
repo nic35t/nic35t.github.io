@@ -118,8 +118,10 @@ layout: default
         hover underline (`.page__content a:not(.btn)`) pass it by.
       {%- endcomment -%}
       <section class="page__content" itemprop="text">
+        {% if is_post %}{% include ads/ad-content-top.html %}{% endif %}
         {{ content }}
         {% if page.link %}<div class="post-link"><a href="{{ page.link }}" class="pill pill--primary btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+        {% if is_post %}{% include ads/ad-content-bottom.html %}{% endif %}
       </section>
 
       {%- comment -%}
