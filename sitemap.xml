@@ -26,4 +26,24 @@ layout: null
 
     </url>
   {% endfor %}
+  {%- comment -%}
+    Pages, not just posts: this file replaces jekyll-sitemap (the plugin steps
+    aside when a sitemap.xml exists), so anything not listed here — the tests,
+    the tools, the archives — was invisible to crawlers that rely on it.
+    A page opts out with `sitemap: false`.
+  {%- endcomment -%}
+  {%- for p in site.pages -%}
+    {%- unless p.title or p.url == "/" -%}{%- continue -%}{%- endunless -%}
+    {%- if p.sitemap == false -%}{%- continue -%}{%- endif -%}
+    {%- assign tail = p.url | slice: -1, 1 -%}
+    {%- unless tail == "/" -%}{%- continue -%}{%- endunless -%}
+    <url>
+      <loc>{{ p.url | absolute_url }}</loc>
+      {%- if p.last_modified_at %}
+      <lastmod>{{ p.last_modified_at | date_to_xmlschema }}</lastmod>
+      {%- endif %}
+      <changefreq>{{ p.sitemap.changefreq | default: "weekly" }}</changefreq>
+      <priority>{{ p.sitemap.priority | default: 0.6 }}</priority>
+    </url>
+  {%- endfor %}
 </urlset>

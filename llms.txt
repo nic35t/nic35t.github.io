@@ -35,10 +35,18 @@ Contact: {{ site.author.links[0].url | remove: "mailto:" }}
 {% assign sorted = site.posts | sort: "date" | reverse %}{% for post in sorted %}
 - [{{ post.title | markdownify | strip_html | strip_newlines | strip }}]({{ post.url | absolute_url }}){% if post.date %} — {{ post.date | date: "%Y-%m-%d" }}{% endif %}{% if post.categories.size > 0 %} · {{ post.categories | join: ", " }}{% endif %}{% endfor %}
 
+## Tools
+
+Free browser tools by the author. No install; open in Chrome or Edge.
+{% assign tools = site.pages | where: "tool", true | sort: "order" %}{% for t in tools %}
+- [{{ t.title }}]({{ t.url | absolute_url }}): {{ t.description }}{% endfor %}
+
 ## Pages
 
 - [Home]({{ '/' | absolute_url }})
 - [Categories]({{ '/categories/' | absolute_url }})
+- [Tools]({{ '/tools/' | absolute_url }})
+- [Tests]({{ '/tests/' | absolute_url }})
 - [Tags]({{ '/tags/' | absolute_url }})
 - [Sitemap]({{ '/sitemap.xml' | absolute_url }})
 - [Atom feed]({{ '/feed.xml' | absolute_url }})

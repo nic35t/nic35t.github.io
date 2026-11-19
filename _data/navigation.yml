@@ -12,4 +12,6 @@ main:
     url: /categories/
   - title: "Test"
     url: /tests/
+  - title: "Tools"
+    url: /tools/
 
