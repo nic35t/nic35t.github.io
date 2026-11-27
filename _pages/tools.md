@@ -1,6 +1,6 @@
 ---
 title: "Tools"
-description: "설치 없이 브라우저에서 바로 쓰는 무료 웹 도구 모음 — 3키·노브 매크로 패드 설정 등"
+description: "설치 없이 브라우저에서 바로 쓰는 무료 웹 도구 모음 — 3키·노브 매크로 패드 설정, 직장케미 게임 등"
 permalink: /tools/
 layout: archive
 author_profile: false
