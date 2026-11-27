@@ -21,6 +21,10 @@ sitemap:
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#14182e" />
+    <!-- 폰트가 준비될 때까지(최대 1.5초) 첫 화면을 숨겨 대체 글꼴 깜박임(FOUT)을 막는다. 해제는 main.ts -->
+    <style>html.fonts-pending #app{visibility:hidden}</style>
+    <script>(function(d){d.classList.add('fonts-pending');setTimeout(function(){d.classList.remove('fonts-pending')},2500)})(document.documentElement)</script>
+    <link rel="preload" href="/tools/office-chemi/assets/Galmuri11-subset-BaJZSgoG.woff" as="font" type="font/woff" crossorigin />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='1' width='1' height='3' fill='%23cbd5e1'/%3E%3Crect x='7' y='0' width='1' height='3' fill='%23f8fafc'/%3E%3Crect x='10' y='1' width='1' height='3' fill='%23cbd5e1'/%3E%3Crect x='2' y='5' width='10' height='9' fill='%230c1020'/%3E%3Crect x='12' y='7' width='3' height='5' fill='%230c1020'/%3E%3Crect x='3' y='6' width='8' height='7' fill='%23f8fafc'/%3E%3Crect x='3' y='6' width='8' height='2' fill='%2392400e'/%3E%3Crect x='4' y='6' width='3' height='1' fill='%23d97706'/%3E%3Crect x='3' y='11' width='8' height='2' fill='%23cbd5e1'/%3E%3Crect x='12' y='8' width='2' height='3' fill='%23cbd5e1'/%3E%3Crect x='12' y='9' width='1' height='1' fill='%2314182e'/%3E%3C/svg%3E"
@@ -119,8 +123,8 @@ sitemap:
  ]
 }
 </script>
-    <script type="module" crossorigin src="/tools/office-chemi/assets/index-CRrO13DH.js"></script>
-    <link rel="stylesheet" crossorigin href="/tools/office-chemi/assets/index-BN5S4QpD.css">
+    <script type="module" crossorigin src="/tools/office-chemi/assets/index-ZPhUfBNm.js"></script>
+    <link rel="stylesheet" crossorigin href="/tools/office-chemi/assets/index-Cf-sA9DZ.css">
     {%- if site.analytics.provider == "google-gtag" and jekyll.environment == "production" %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ site.analytics.google.tracking_id }}');</script>
@@ -198,7 +202,7 @@ sitemap:
             </span>
             <span id="ending-album-label">엔딩 0/8</span>
           </button>
-          <button type="button" id="btn-encyclopedia" class="hud-btn primary" title="발견한 카드와 조합 근거 보기">
+          <button type="button" id="btn-encyclopedia" class="hud-btn primary" title="발견한 카드와 조합 근거 보기" aria-label="백과사전">
             <span class="btn-icon" aria-hidden="true">
               <svg class="px-svg px-svg-sm" viewBox="0 0 16 16" shape-rendering="crispEdges">
                 <rect x="1" y="3" width="14" height="10" fill="#0c1020" />
@@ -213,9 +217,9 @@ sitemap:
                 <rect x="10" y="11" width="2" height="3" fill="#38bdf8" />
               </svg>
             </span>
-            <span>백과사전</span>
+            <span class="mobile-hide">백과사전</span>
           </button>
-          <button type="button" id="btn-clear-workspace" class="hud-btn" title="책상 위 카드 한 번에 치우기">
+          <button type="button" id="btn-clear-workspace" class="hud-btn" title="책상 위 카드 한 번에 치우기" aria-label="책상 정리">
             <span class="btn-icon" aria-hidden="true">
               <svg class="px-svg px-svg-sm" viewBox="0 0 16 16" shape-rendering="crispEdges">
                 <rect x="12" y="1" width="2" height="2" fill="#d97706" />
@@ -228,10 +232,9 @@ sitemap:
                 <rect x="3" y="13" width="4" height="2" fill="#d97706" />
               </svg>
             </span>
-            <span class="label-full">책상 정리</span>
-            <span class="label-short">정리</span>
+            <span class="mobile-hide">책상 정리</span>
           </button>
-          <button type="button" id="btn-undo-clear" class="hud-btn accent hidden" title="방금 치운 카드 다시 꺼내기" disabled>
+          <button type="button" id="btn-undo-clear" class="hud-btn accent hidden" title="방금 치운 카드 다시 꺼내기" aria-label="되돌리기" disabled>
             <span class="btn-icon" aria-hidden="true">
               <svg class="px-svg px-svg-sm" viewBox="0 0 16 16" shape-rendering="crispEdges">
                 <rect x="5" y="2" width="2" height="2" fill="#fef08a" />
@@ -243,9 +246,9 @@ sitemap:
                 <rect x="6" y="12" width="6" height="2" fill="#d97706" />
               </svg>
             </span>
-            <span>되돌리기</span>
+            <span class="mobile-hide">되돌리기</span>
           </button>
-          <button type="button" id="btn-reset-progress" class="hud-btn danger" title="모든 기록을 지우고 처음부터 다시 모으기">
+          <button type="button" id="btn-reset-progress" class="hud-btn danger" title="모든 기록을 지우고 처음부터 다시 모으기" aria-label="진행 초기화">
             <span class="btn-icon" aria-hidden="true">
               <svg class="px-svg px-svg-sm" viewBox="0 0 16 16" shape-rendering="crispEdges">
                 <rect x="5" y="2" width="6" height="2" fill="currentColor" />
@@ -258,8 +261,7 @@ sitemap:
                 <rect x="5" y="12" width="6" height="2" fill="currentColor" />
               </svg>
             </span>
-            <span class="label-full">진행 초기화</span>
-            <span class="label-short">초기화</span>
+            <span class="mobile-hide">진행 초기화</span>
           </button>
         </div>
       </header>
@@ -268,6 +270,7 @@ sitemap:
       <aside class="hud-help" aria-label="조작 안내">
         <span><strong>드래그</strong> 카드 배치 · 이동 · 겹쳐서 합성</span>
         <span><strong>더블클릭</strong> 카드 복제</span>
+        <span><strong>키보드</strong> Tab 이동 · Enter 선택 · Esc 취소</span>
       </aside>
 
       <!-- 우측(모바일: 하단) 라이브러리 패널 -->
@@ -529,6 +532,8 @@ sitemap:
 
       <!-- 알림 토스트 영역 -->
       <div class="toast-container" id="toast-container" aria-live="polite"></div>
+      <!-- 스크린리더 전용 안내 (키보드 조합 선택/취소/실패 등) -->
+      <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
       <!-- 라이브러리 드래그 고스트 -->
       <div class="drag-ghost hidden" id="drag-ghost" aria-hidden="true"></div>
