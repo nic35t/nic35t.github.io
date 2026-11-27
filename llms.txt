@@ -40,6 +40,7 @@ Contact: {{ site.author.links[0].url | remove: "mailto:" }}
 Free browser tools by the author. No install; open in Chrome or Edge.
 {% assign tools = site.pages | where: "tool", true | sort: "order" %}{% for t in tools %}
 - [{{ t.title }}]({{ t.url | absolute_url }}): {{ t.description }}{% endfor %}
+- [직장케미 게임 안내와 자주 묻는 질문]({{ '/tools/office-chemi/guide/' | absolute_url }}): 무료 픽셀 원소 조합 게임 직장케미의 하는 방법, 규칙, 저장 방식, FAQ
 
 ## Pages
 
